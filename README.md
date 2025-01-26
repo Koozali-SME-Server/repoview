@@ -1,3 +1,11 @@
 # Template-for-SMEServer-Core-upstream
+will require
 
-Template to use for creating a repo for an SMEServer core upstream package (non perl)
+python2-kid
+python2-rpmUtils
+python2-rpm
+python2-backports-lzma
+python2-pycurl
+python2-urlgrabber
+python2-yum (yum srpm)
+yum-metadata-parser
