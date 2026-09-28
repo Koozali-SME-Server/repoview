@@ -1,23 +1,19 @@
 Name:           repoview
-Version:        0.6.6
-Release:        17%{?dist}
+Version:        0.7.2
+Release:        1%{?dist}
 Summary:        Creates a set of static HTML pages in a yum repository
 
 License:        GPLv2+
-URL:            http://fedorahosted.org/repoview/
-Source0:        http://icon.fedorapeople.org/repoview/%{name}-%{version}.tar.xz
-Source1:        fedora-repoview-templates.tar.gz
+# alternative with jinja https://github.com/philfry/repoview
+URL:            https://github.com/sergiomb2/repoview
+Source0:        https://github.com/sergiomb2/repoview/archive/%{version}/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 
-Requires:       python2-kid >= 0.6.3, yum >= 3.0, python2 >= 2.5
-Requires:       python2-rpmUtils
-# missing deps
-Requires: 	 python2-rpm
-Requires: python2-backports-lzm
-Requires: python2-pycurl
-Requires: python2-urlgrabber
-Requires: python2-yum
-Requires: yum-metadata-parser
+Requires:       python3 >= 3.5
+Requires:       python3-genshi >= 0.6.3
+Requires:       python3-libcomps
+Requires:       python3-rpm
+Requires:       sqlite
 
 %description
 RepoView creates a set of static HTML pages in a yum repository for easy
@@ -32,9 +28,7 @@ browsing.
 sed -i -e \
     "s|^VERSION =.*|VERSION = '%{version}-%{release}'|g" repoview.py
 sed -i -e \
-    "s|^DEFAULT_TEMPLATEDIR =.*|DEFAULT_TEMPLATEDIR = '%{_datadir}/%{name}/templates'|g" \
-    repoview.py
-sed -i 's|#!/usr/bin/python|#!/usr/bin/python2|g' repoview.py
+    "s|^DEFAULT_TEMPLATEDIR =.*|DEFAULT_TEMPLATEDIR = '%{_datadir}/%{name}/templates'|g"  repoview.py
 
 %build
 
@@ -48,8 +42,6 @@ mkdir -p -m 755                         \
 install -p -m 755 repoview.py  $RPM_BUILD_ROOT/%{_bindir}/repoview
 install -p -m 644 repoview.8   $RPM_BUILD_ROOT/%{_mandir}/man8/
 cp -rp templates               $RPM_BUILD_ROOT/%{_datadir}/%{name}/
-tar xzf %{SOURCE1}
-cp -rp fedora-repoview $RPM_BUILD_ROOT/%{_datadir}/%{name}/fedora
 
 
 
@@ -61,6 +53,9 @@ cp -rp fedora-repoview $RPM_BUILD_ROOT/%{_datadir}/%{name}/fedora
 
 
 %changelog
+* Sun Sep 27 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.7.1-1.sme
+- update to new sources 0.7.2 compatible python 3
+
 * Sun Jan 26 2025 Jean-Philippe Pialasse <jpp@koozali.org> 0.6.6-17.sme
 - add missing deps
 
